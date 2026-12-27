@@ -1992,7 +1992,7 @@ export default function App() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-extrabold text-stone-900 flex items-center gap-1.5">
-                      <BookOpen className="w-4 h-4" /> 최신 예배 말씀 요약
+                      <BookOpen className="w-4 h-4 text-indigo-800" /> 최신 예배 말씀 요약
                     </span>
                     <button
                       type="button"
@@ -2040,7 +2040,7 @@ export default function App() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-extrabold text-stone-900 flex items-center gap-1.5">
-                      <Calendar className="w-4 h-4" /> 진행 중인 모임 · 시간대 투표
+                      <Calendar className="w-4 h-4 text-emerald-800" /> 진행 중인 모임 · 시간대 투표
                     </span>
                     <button
                       type="button"

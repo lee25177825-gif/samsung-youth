@@ -89,14 +89,9 @@ try {
 // ============================================================================
 // 초기 기본 데이터 및 역할 배지 7가지 색상 테마
 // ============================================================================
-const DEFAULT_GROUPS = ['사랑셀', '믿음셀', '소망셀', '은혜셀', '새가족반'];
+const DEFAULT_GROUPS = [];
 
-const DEFAULT_ROLES = [
-  { name: '임원', color: 'indigo' },
-  { name: '셀리더', color: 'emerald' },
-  { name: '부원', color: 'slate' },
-  { name: '새가족', color: 'amber' }
-];
+const DEFAULT_ROLES = [];
 
 const ROLE_COLOR_THEMES = [
   {
@@ -144,162 +139,22 @@ const ROLE_COLOR_THEMES = [
 ];
 
 const DEFAULT_SETTINGS = {
-  motto: '2026 삼성교회 청년부 · 함께 예배하고 삶으로 이어지는 공동체',
+  motto: '',
   verseText:
-    '보라 내가 새 일을 행하리니 이제 나타낼 것이라 너희가 그것을 알지 못하겠느냐 반드시 내가 광야에 길을 사막에 강을 내리니',
-  verseRef: '이사야 43장 19절',
+    '',
+  verseRef: '',
   siteUrl: '',
   groups: DEFAULT_GROUPS,
   roles: DEFAULT_ROLES
 };
 
-const SAMPLE_MEMBERS = [
-  {
-    id: 'mem-1',
-    name: '김은혜',
-    peerAge: '99또래',
-    group: '사랑셀',
-    role: '임원',
-    birthday: '12-14',
-    phone: '010-1234-5678',
-    intro: '청년부 회장입니다! 언제든 편하게 연락주세요 :)'
-  },
-  {
-    id: 'mem-2',
-    name: '박준호',
-    peerAge: '00또래',
-    group: '믿음셀',
-    role: '셀리더',
-    birthday: '03-21',
-    phone: '010-2345-6789',
-    intro: '찬양과 커피를 좋아하는 믿음셀 리더입니다.'
-  },
-  {
-    id: 'mem-3',
-    name: '이서연',
-    peerAge: '02또래',
-    group: '사랑셀',
-    role: '부원',
-    birthday: '12-28',
-    phone: '010-3456-7890',
-    intro: '예배 자리가 늘 기쁨이 되기를 소망합니다!'
-  },
-  {
-    id: 'mem-4',
-    name: '정하늘',
-    peerAge: '03또래',
-    group: '새가족반',
-    role: '새가족',
-    birthday: '07-09',
-    phone: '010-4567-8901',
-    intro: '새로 등록한 새가족입니다. 반갑습니다!'
-  }
-];
+const SAMPLE_MEMBERS = [];
 
-const SAMPLE_SERMONS = [
-  {
-    id: 'sermon-1',
-    date: '2026-12-27',
-    serviceType: '청년부 주일예배',
-    title: '광야에 길을 내시는 하나님',
-    scripture: '이사야 43:18-21',
-    preacher: '담임목사님',
-    summary:
-      '1. 지나간 실패와 아픔에 매이지 말고 하나님이 행하실 새 일을 기대합시다.\n2. 막막한 광야 같은 청년의 때에도 주님은 반드시 길을 내시고 사막에 강을 내십니다.\n3. 우리의 창조 목적은 하나님의 찬송을 부르며 삶으로 예배하는 것입니다.',
-    application:
-      '이번 한 주간 걱정보다 감사의 고백을 먼저 드리고, 매일 아침 말씀 한 장으로 하루를 시작하기',
-    amens: 8,
-    comments: [
-      {
-        id: 'c-1',
-        author: '김은혜 (99또래)',
-        content:
-          '한 해를 마무리하며 새 일을 행하실 주님을 더욱 기대하게 되는 귀한 말씀이었습니다!',
-        createdAt: '2026-12-27 15:20',
-        amens: 3
-      },
-      {
-        id: 'c-2',
-        author: '이서연 (02또래)',
-        content: '진로 고민으로 마음이 광야 같았는데 큰 위로와 확신을 얻었습니다. 아멘!',
-        createdAt: '2026-12-27 16:05',
-        amens: 2
-      }
-    ],
-    createdAt: 1766820000000
-  }
-];
+const SAMPLE_SERMONS = [];
 
-const SAMPLE_GATHERINGS = [
-  {
-    id: 'gath-1',
-    title: '송년 청년부 연합 교제 & 저녁식사',
-    date: '2026-12-30',
-    location: '삼성교회 비전홀 2층 & 근처 식당',
-    description:
-      '한 해 동안 함께한 지체들과 따뜻한 저녁식사 및 다과 나눔을 진행합니다. 본인이 참석 가능한 시간대를 모두 선택해 주세요!',
-    startHour: 17,
-    endHour: 21,
-    intervalMinutes: 60,
-    isClosed: false,
-    votes: [
-      {
-        id: 'v-1',
-        name: '김은혜 (99또래)',
-        status: 'attend',
-        availableTimes: ['17:00', '18:00', '19:00', '20:00', '21:00'],
-        memo: '일찍 가서 세팅 도와드릴게요!'
-      },
-      {
-        id: 'v-2',
-        name: '박준호 (00또래)',
-        status: 'attend',
-        availableTimes: ['18:00', '19:00', '20:00', '21:00'],
-        memo: '퇴근 후 6시 정각 도착합니다'
-      },
-      {
-        id: 'v-3',
-        name: '이서연 (02또래)',
-        status: 'attend',
-        availableTimes: ['19:00', '20:00', '21:00'],
-        memo: '수업 끝나고 7시에 합류할게요!'
-      },
-      {
-        id: 'v-4',
-        name: '정하늘 (03또래)',
-        status: 'maybe',
-        availableTimes: ['18:00', '19:00'],
-        memo: '일정 조율 중입니다!'
-      }
-    ],
-    createdAt: 1766821000000
-  }
-];
+const SAMPLE_GATHERINGS = [];
 
-const SAMPLE_PRAYERS = [
-  {
-    id: 'pray-1',
-    author: '박준호 (00또래)',
-    isAnonymous: false,
-    content:
-      '새해 청년부 수련회 준비와 모든 지체들의 영육간 강건함을 위해 함께 중보 부탁드립니다.',
-    prayCount: 11,
-    isAnswered: false,
-    date: '2026-12-26',
-    timestamp: 1766730000000
-  },
-  {
-    id: 'pray-2',
-    author: '익명의 지체',
-    isAnonymous: true,
-    content:
-      '취업 준비 과정 가운데 조급해하지 않고 하나님의 때와 인도하심을 신뢰할 수 있도록 기도해주세요.',
-    prayCount: 15,
-    isAnswered: true,
-    date: '2026-12-27',
-    timestamp: 1766815000000
-  }
-];
+const SAMPLE_PRAYERS = [];
 
 // ============================================================================
 // 유틸리티 함수: 후보 시간 슬롯 생성 & 안전한 클립보드 복사

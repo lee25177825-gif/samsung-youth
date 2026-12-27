@@ -34,7 +34,8 @@ import {
   Search,
   X,
   RefreshCw,
-  Link2
+  Link2,
+  Camera
 } from 'lucide-react';
 import { PhotoGallerySection } from './PhotoGallerySection';
 

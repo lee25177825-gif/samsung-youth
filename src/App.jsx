@@ -2127,12 +2127,12 @@ export default function App() {
         최근 공지사항
       </h3>
       <button
-        type="button"
-        onClick={() => setActiveTab('notices')}
-        className="text-xs font-semibold text-indigo-600 hover:underline"
-      >
-        전체보기 &gt;
-      </button>
+  type="button"
+  onClick={() => setActiveTab('notices')}
+  className="text-xs font-bold text-stone-400 hover:text-indigo-700 focus-visible:text-indigo-700 active:text-indigo-900 transition-colors flex items-center gap-0.5"
+>
+  전체보기 <ChevronRight className="w-3.5 h-3.5" />
+</button>
     </div>
 
     {homeNotices.length === 0 ? (
@@ -2165,12 +2165,12 @@ export default function App() {
         함께하는 중보기도
       </h3>
       <button
-        type="button"
-        onClick={() => setActiveTab('prayers')}
-        className="text-xs font-semibold text-indigo-600 hover:underline"
-      >
-        전체보기 &gt;
-      </button>
+  type="button"
+  onClick={() => setActiveTab('notices')}
+  className="text-xs font-bold text-stone-400 hover:text-indigo-700 focus-visible:text-indigo-700 active:text-indigo-900 transition-colors flex items-center gap-0.5"
+>
+  전체보기 <ChevronRight className="w-3.5 h-3.5" />
+</button>
     </div>
 
     {(prayers || []).length === 0 ? (

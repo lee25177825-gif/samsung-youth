@@ -1707,12 +1707,12 @@ export default function App() {
   // ==========================================================================
   const navTabs = [
     { id: 'home', label: '홈', icon: Sparkles },
+    { id: 'notices', label: '공지사항', icon: Megaphone },
     { id: 'sermons', label: '예배 나눔', icon: BookOpen, badge: sermons.length },
     { id: 'gatherings', label: '모임·투표', icon: Calendar, badge: openGatherings.length },
     { id: 'members', label: '청년부원', icon: Users, badge: members.length },
     { id: 'prayers', label: '중보기도', icon: Heart, badge: prayers.length },
-    { id: 'gallery', label: '사진첩', icon: Camera },
-    { id: 'notices', label: '공지사항', icon: Megaphone }
+    { id: 'gallery', label: '사진첩', icon: Camera }
   ];
 
   return (

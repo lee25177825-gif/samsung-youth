@@ -17,7 +17,7 @@ export function NoticeSection({ db, currentUserName = '' }) {
   const [isOpenModal, setIsOpenModal] = useState(false);
 
   const [title, setTitle] = useState('');
-  const [author, setAuthor] = useState(currentUserName);
+  const [author, setAuthor] = useState('');
   const [content, setContent] = useState('');
   const [isPinned, setIsPinned] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -46,7 +46,7 @@ export function NoticeSection({ db, currentUserName = '' }) {
     try {
       await addDoc(collection(db, 'notices'), {
         title: title.trim(),
-        author: (author || currentUserName || '운영진').trim(),
+        author: (author || '운영진').trim(),
         content: content.trim(),
         isPinned,
         checks: 0,
@@ -133,7 +133,10 @@ export function NoticeSection({ db, currentUserName = '' }) {
                 </div>
                 <button
                   type="button"
-                  onClick={() => handleTogglePin(notice)}
+                  onClick={() => {
+  setAuthor('');
+  setIsOpenModal(true);
+}}
                   className="text-xs px-2.5 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
                 >
                   {notice.isPinned ? '고정 해제' : '상단 고정'}

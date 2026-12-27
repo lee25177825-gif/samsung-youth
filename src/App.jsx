@@ -1991,7 +1991,7 @@ export default function App() {
               <div className="bg-white p-6 rounded-3xl border border-stone-200/90 shadow-xs flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-extrabold text-indigo-700 flex items-center gap-1.5">
+                    <span className="text-sm font-extrabold text-stone-900 flex items-center gap-1.5">
                       <BookOpen className="w-4 h-4" /> 최신 예배 말씀 요약
                     </span>
                     <button
@@ -2039,7 +2039,7 @@ export default function App() {
               <div className="bg-white p-6 rounded-3xl border border-stone-200/90 shadow-xs flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-extrabold text-emerald-700 flex items-center gap-1.5">
+                    <span className="text-sm font-extrabold text-stone-900 flex items-center gap-1.5">
                       <Calendar className="w-4 h-4" /> 진행 중인 모임 · 시간대 투표
                     </span>
                     <button
@@ -2136,7 +2136,7 @@ export default function App() {
     </div>
 
     {homeNotices.length === 0 ? (
-      <p className="text-xs text-stone-400 py-4 text-center">등록된 공지사항이 없습니다.</p>
+      <p className="text-sm text-stone-400 py-4 text-center">등록된 공지사항이 없습니다.</p>
     ) : (
       <ul className="divide-y divide-stone-100">
         {homeNotices.map((notice) => (
@@ -2174,7 +2174,7 @@ export default function App() {
     </div>
 
     {(prayers || []).length === 0 ? (
-      <p className="text-xs text-stone-400 py-4 text-center">등록된 중보기도 제목이 없습니다.</p>
+      <p className="text-sm text-stone-400 py-4 text-center">등록된 중보기도 제목이 없습니다.</p>
     ) : (
       <ul className="divide-y divide-stone-100">
         {prayers.slice(0, 3).map((prayer) => (

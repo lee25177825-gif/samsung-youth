@@ -215,6 +215,7 @@ export default function App() {
   const [sermons, setSermons] = useState(SAMPLE_SERMONS);
   const [gatherings, setGatherings] = useState(SAMPLE_GATHERINGS);
   const [prayers, setPrayers] = useState(SAMPLE_PRAYERS);
+  const [homeNotices, setHomeNotices] = useState([]);
 
   // 커스텀 토스트 & 커스텀 확인 모달 (iframe 내 window.confirm/alert 완전 대체)
   const [toast, setToast] = useState(null);

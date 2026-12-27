@@ -2169,7 +2169,7 @@ export default function App() {
                   onClick={openNewSermonModal}
                   className="px-4 py-2 rounded-xl bg-indigo-700 text-white text-xs font-bold"
                 >
-                  첫 예배 요약 작성하기
+                  예배 요약 작성하기
                 </button>
               </div>
             ) : (
@@ -2484,7 +2484,7 @@ export default function App() {
                   onClick={openNewGatheringModal}
                   className="px-4 py-2 rounded-xl bg-indigo-700 text-white text-xs font-bold"
                 >
-                  첫 모임 투표 개설하기
+                  새 모임 투표 개설하기
                 </button>
               </div>
             ) : (

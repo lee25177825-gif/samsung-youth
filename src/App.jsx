@@ -36,6 +36,7 @@ import {
   RefreshCw,
   Link2
 } from 'lucide-react';
+import { PhotoGallerySection } from './PhotoGallerySection';
 
 // ============================================================================
 // [사용자 발급 실제 Firebase 프로젝트 설정 - samsung-youth]
@@ -1706,7 +1707,8 @@ export default function App() {
     { id: 'sermons', label: '예배 나눔', icon: BookOpen, badge: sermons.length },
     { id: 'gatherings', label: '모임·투표', icon: Calendar, badge: openGatherings.length },
     { id: 'members', label: '청년부원', icon: Users, badge: members.length },
-    { id: 'prayers', label: '중보기도', icon: Heart, badge: prayers.length }
+    { id: 'prayers', label: '중보기도', icon: Heart, badge: prayers.length },
+    { id: 'gallery', label: '사진첩', icon: Camera }
   ];
 
   return (
@@ -3136,6 +3138,12 @@ export default function App() {
             )}
           </div>
         )}
+        {activeTab === 'gallery' && (
+  <PhotoGallerySection
+    db={db}
+    currentUserName={members?.[0]?.name || ''}
+  />
+)}
       </main>
 
       {/* 모바일 하단 네비게이션 바 */}

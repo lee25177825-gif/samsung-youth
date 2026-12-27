@@ -235,10 +235,10 @@ export default function App() {
   const [editingSermon, setEditingSermon] = useState(null);
   const [sermonForm, setSermonForm] = useState({
     date: new Date().toISOString().slice(0, 10),
-    serviceType: '청년부 주일예배',
+    serviceType: '',
     title: '',
     scripture: '',
-    preacher: '담임목사님',
+    preacher: '',
     summary: '',
     application: ''
   });

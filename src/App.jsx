@@ -2129,7 +2129,7 @@ export default function App() {
       <button
   type="button"
   onClick={() => setActiveTab('notices')}
-  className="text-xs font-bold text-stone-400 hover:text-indigo-700 focus-visible:text-indigo-700 active:text-indigo-900 transition-colors flex items-center gap-0.5"
+  className="text-xs font-bold text-stone-500 hover:text-indigo-700 focus-visible:text-indigo-700 active:text-indigo-900 transition-colors flex items-center gap-0.5"
 >
   전체보기 <ChevronRight className="w-3.5 h-3.5" />
 </button>
@@ -2167,7 +2167,7 @@ export default function App() {
       <button
   type="button"
   onClick={() => setActiveTab('prayers')}
-  className="text-xs font-bold text-stone-400 hover:text-indigo-700 focus-visible:text-indigo-700 active:text-indigo-900 transition-colors flex items-center gap-0.5"
+  className="text-xs font-bold text-stone-500 hover:text-indigo-700 focus-visible:text-indigo-700 active:text-indigo-900 transition-colors flex items-center gap-0.5"
 >
   전체보기 <ChevronRight className="w-3.5 h-3.5" />
 </button>

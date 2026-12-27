@@ -2098,7 +2098,79 @@ export default function App() {
                 </button>
               </div>
             </section>
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+  {/* 최근 공지사항 */}
+  <div className="bg-white rounded-2xl border border-stone-200 p-5 space-y-3">
+    <div className="flex items-center justify-between">
+      <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+        <Megaphone className="w-4 h-4 text-amber-600" />
+        최근 공지사항
+      </h3>
+      <button
+        type="button"
+        onClick={() => setActiveTab('notices')}
+        className="text-xs font-semibold text-indigo-600 hover:underline"
+      >
+        전체보기 &gt;
+      </button>
+    </div>
 
+    {homeNotices.length === 0 ? (
+      <p className="text-xs text-stone-400 py-4 text-center">등록된 공지사항이 없습니다.</p>
+    ) : (
+      <ul className="divide-y divide-stone-100">
+        {homeNotices.map((notice) => (
+          <li key={notice.id} className="py-2.5 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-stone-800 truncate">
+                {notice.isPinned ? '📌 ' : ''}
+                {notice.title}
+              </p>
+              <p className="text-[11px] text-stone-400">{notice.author || '운영진'}</p>
+            </div>
+            <span className="text-[11px] text-stone-400 shrink-0">
+              {notice.createdAt ? new Date(notice.createdAt).toLocaleDateString('ko-KR') : ''}
+            </span>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+
+  {/* 최근 중보기도 */}
+  <div className="bg-white rounded-2xl border border-stone-200 p-5 space-y-3">
+    <div className="flex items-center justify-between">
+      <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
+        <Heart className="w-4 h-4 text-rose-600" />
+        함께하는 중보기도
+      </h3>
+      <button
+        type="button"
+        onClick={() => setActiveTab('prayers')}
+        className="text-xs font-semibold text-indigo-600 hover:underline"
+      >
+        전체보기 &gt;
+      </button>
+    </div>
+
+    {(prayers || []).length === 0 ? (
+      <p className="text-xs text-stone-400 py-4 text-center">등록된 중보기도 제목이 없습니다.</p>
+    ) : (
+      <ul className="divide-y divide-stone-100">
+        {prayers.slice(0, 3).map((prayer) => (
+          <li key={prayer.id} className="py-2.5 space-y-0.5">
+            <p className="text-sm font-semibold text-stone-800 truncate">
+              {prayer.title || prayer.content}
+            </p>
+            <p className="text-[11px] text-stone-400">
+              {prayer.isAnonymous ? '익명' : prayer.author || '청년부원'} · 함께 기도 {prayer.prayCount || 0}
+            </p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</div>
             {/* 이달의 생일자 축하 카드 */}
             <section className="bg-white p-5 sm:p-6 rounded-3xl border border-stone-200/90 shadow-xs space-y-3">
               <div className="flex items-center justify-between">

@@ -42,7 +42,7 @@ export function PhotoGallerySection({ db, currentUserName = '' }) {
   const [selectedPhoto, setSelectedPhoto] = useState(null);
 
   const [title, setTitle] = useState('');
-  const [author, setAuthor] = useState(currentUserName);
+  const [author, setAuthor] = useState('');
   const [caption, setCaption] = useState('');
   const [imageData, setImageData] = useState('');
   const [uploading, setUploading] = useState(false);
@@ -88,7 +88,7 @@ export function PhotoGallerySection({ db, currentUserName = '' }) {
     try {
       await addDoc(collection(db, 'photos'), {
         title: title.trim() || '청년부 사진',
-        author: (author || currentUserName || '익명').trim(),
+        author: (author || '익명').trim(),
         caption: caption.trim(),
         imageData,
         likes: 0,
@@ -130,7 +130,10 @@ export function PhotoGallerySection({ db, currentUserName = '' }) {
         </div>
         <button
           type="button"
-          onClick={() => setIsOpenModal(true)}
+          onClick={() => {
+  setAuthor('');
+  setIsOpenModal(true);
+}}
           className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 flex items-center gap-2"
         >
           <Upload className="w-4 h-4" />

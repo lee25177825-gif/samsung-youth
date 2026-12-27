@@ -36,7 +36,7 @@ import {
   RefreshCw,
   Link2,
   Camera,
-  MessageSquare
+  Megaphone
 } from 'lucide-react';
 import { PhotoGallerySection } from './PhotoGallerySection';
 import { NoticeSection } from './NoticeSection';

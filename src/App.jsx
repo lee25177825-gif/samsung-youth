@@ -36,7 +36,9 @@ import {
   RefreshCw,
   Link2,
   Camera,
-  Megaphone
+  Megaphone,
+  query,
+  orderBy
 } from 'lucide-react';
 import { PhotoGallerySection } from './PhotoGallerySection';
 import { NoticeSection } from './NoticeSection';
@@ -500,12 +502,29 @@ export default function App() {
       (err) => handleFirestoreError('prayers', err)
     );
 
+    // 6) notices 컬렉션 실시간 구독 (홈 최근 공지사항 미리보기용)
+    const noticesCol = collection(db, 'notices');
+    const unsubNotices = onSnapshot(
+      noticesCol,
+      (snap) => {
+        const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        list.sort((a, b) => {
+          const pinDiff = Number(Boolean(b.isPinned)) - Number(Boolean(a.isPinned));
+          if (pinDiff !== 0) return pinDiff;
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+        setHomeNotices(list.slice(0, 3));
+      },
+      (err) => handleFirestoreError('notices', err)
+    );
+
     return () => {
       unsubSettings();
       unsubMembers();
       unsubSermons();
       unsubGatherings();
       unsubPrayers();
+      unsubNotices();
     };
   }, [retryKey]);
 

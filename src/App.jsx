@@ -680,10 +680,10 @@ export default function App() {
     setEditingSermon(null);
     setSermonForm({
       date: new Date().toISOString().slice(0, 10),
-      serviceType: '청년부 주일예배',
+      serviceType: '',
       title: '',
       scripture: '',
-      preacher: '담임목사님',
+      preacher: '',
       summary: '',
       application: ''
     });
@@ -694,7 +694,7 @@ export default function App() {
     setEditingSermon(sermon);
     setSermonForm({
       date: sermon.date || '',
-      serviceType: sermon.serviceType || '청년부 주일예배',
+      serviceType: sermon.serviceType || '',
       title: sermon.title || '',
       scripture: sermon.scripture || '',
       preacher: sermon.preacher || '',
@@ -713,10 +713,10 @@ export default function App() {
 
     const payload = {
       date: sermonForm.date,
-      serviceType: sermonForm.serviceType.trim() || '청년부 주일예배',
+      serviceType: sermonForm.serviceType.trim() || '',
       title: sermonForm.title.trim(),
       scripture: sermonForm.scripture.trim(),
-      preacher: sermonForm.preacher.trim() || '담임목사님',
+      preacher: sermonForm.preacher.trim() || '',
       summary: sermonForm.summary.trim(),
       application: sermonForm.application.trim()
     };
